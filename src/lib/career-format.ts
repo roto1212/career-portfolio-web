@@ -64,9 +64,13 @@ export function elapsedLabel(
   return total < 0 ? null : ` (${formatMonths(total)})`
 }
 
-/** 숙련도(0~3) → "▮▮▯" */
+/** 숙련도 최댓값. Notion Skills.Level 범위와 맞춘다 */
+export const MAX_LEVEL = 5
+
+/** 숙련도(0~5) → "▮▮▮▯▯" */
 export function bars(level: number): string {
-  return '▮'.repeat(level) + '▯'.repeat(3 - level)
+  const filled = Math.min(MAX_LEVEL, Math.max(0, Math.round(level)))
+  return '▮'.repeat(filled) + '▯'.repeat(MAX_LEVEL - filled)
 }
 
 /** "v2.11.4" → 숫자 튜플. 문자열 정렬 금지(v2.13.0 > v2.2.0) */

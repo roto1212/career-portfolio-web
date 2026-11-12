@@ -1,4 +1,5 @@
 import type { PageObjectResponse } from '@notionhq/client'
+import { MAX_LEVEL } from '@/lib/career-format'
 import {
   checkbox,
   dateRange,
@@ -102,7 +103,7 @@ export function mapSkill(page: PageObjectResponse): Omit<Skill, 'courses'> {
     id: page.id,
     name: title(page, 'Name'),
     category: select(page, 'Category'),
-    level: Math.min(3, Math.max(0, Math.round(num(page, 'Level')))),
+    level: Math.min(MAX_LEVEL, Math.max(0, Math.round(num(page, 'Level')))),
     status: oneOf(select(page, 'Status'), SKILL_STATUS, 'ctx'),
     note: text(page, 'Note'),
     order: num(page, 'Order'),
