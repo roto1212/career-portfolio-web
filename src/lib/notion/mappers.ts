@@ -7,6 +7,7 @@ import {
   num,
   relationIds,
   select,
+  sortOrder,
   text,
   title,
   toMonth,
@@ -53,7 +54,7 @@ export function mapOrg(page: PageObjectResponse): Org {
     start: toMonth(dateRange(page, 'Start').start),
     end: ongoing ? 'present' : toMonth(dateRange(page, 'End').start),
     countsAsCareer: checkbox(page, 'CountsAsCareer'),
-    order: num(page, 'Order'),
+    order: sortOrder(page, 'Order'),
     logTitle: text(page, 'LogTitle'),
     summary: text(page, 'Summary'),
   }
@@ -78,7 +79,7 @@ export function mapProject(page: PageObjectResponse): Project {
     cardDesc: text(page, 'CardDesc'),
     note: text(page, 'Note'),
     pinned: checkbox(page, 'Pinned'),
-    order: num(page, 'Order'),
+    order: sortOrder(page, 'Order'),
     kind: oneOf<ProjectKind>(select(page, 'Kind'), ['work', 'side'], 'work'),
     origin: text(page, 'Origin'),
   }
@@ -94,7 +95,7 @@ export function mapAchievement(page: PageObjectResponse): Achievement {
     unit: text(page, 'Unit'),
     projectIds: relationIds(page, 'Project'),
     featured: checkbox(page, 'Featured'),
-    order: num(page, 'Order'),
+    order: sortOrder(page, 'Order'),
   }
 }
 
@@ -106,6 +107,6 @@ export function mapSkill(page: PageObjectResponse): Omit<Skill, 'courses'> {
     level: Math.min(MAX_LEVEL, Math.max(0, Math.round(num(page, 'Level')))),
     status: oneOf(select(page, 'Status'), SKILL_STATUS, 'ctx'),
     note: text(page, 'Note'),
-    order: num(page, 'Order'),
+    order: sortOrder(page, 'Order'),
   }
 }

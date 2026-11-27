@@ -14,6 +14,7 @@ Notion 개인 워크스페이스 "Career" → 페이지 "Career Portfolio" 아�
 - 핀 카드 = `Pinned`인 Projects, 본문의 `## S/T/A/R — …` H2 블록이 STAR 패널이 된다.
 - `Kind`(work/side): 빈 값은 work. side는 회사 업무 외 프로젝트로, 변경 이력(`Ver`)에서 제외되고 `Pinned`인 행이 "side" 섹션 카드가 된다. `Origin`은 카드에 한 줄로 노출되는 시작 계기.
 - Skills 본문의 "라벨 URL" 줄은 수료증 링크가 된다.
+- `Order`는 오름차순 정렬이고, 비어 있으면 맨 뒤로 간다. Skills의 카테고리 순서는 각 카테고리의 가장 작은 `Order`로 정해진다 (카테고리별 100단위: backend 1xx, database 2xx, frontend 3xx, payments / external api 4xx, infra / tooling 5xx, ax / ai features 6xx).
 - 갱신: 기본 1시간 ISR, 즉시 반영은 `POST /api/revalidate` (`Authorization: Bearer $REVALIDATE_SECRET`).
 
 ## 연결 방법

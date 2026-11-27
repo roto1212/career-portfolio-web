@@ -41,6 +41,14 @@ export function num(page: PageObjectResponse, name: string): number {
   return find(page, name, 'number')?.number ?? 0
 }
 
+/**
+ * 정렬용 순서 값. 비어 있으면 맨 뒤로 보낸다.
+ * Infinity는 캐시의 JSON 직렬화에서 null이 되고, 빈 값끼리 빼면 NaN이 되므로 쓰지 않는다.
+ */
+export function sortOrder(page: PageObjectResponse, name: string): number {
+  return find(page, name, 'number')?.number ?? Number.MAX_SAFE_INTEGER
+}
+
 export function checkbox(page: PageObjectResponse, name: string): boolean {
   return find(page, name, 'checkbox')?.checkbox ?? false
 }
