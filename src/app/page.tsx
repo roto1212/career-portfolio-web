@@ -1,4 +1,6 @@
 import { Header } from '@/components/layout/header'
+import { AboutSection } from '@/components/sections/about'
+import { CertsSection } from '@/components/sections/certs'
 import { ChangelogSection } from '@/components/sections/changelog'
 import { ContactSection } from '@/components/sections/contact'
 import { HeroSection } from '@/components/sections/hero'
@@ -24,12 +26,14 @@ export default async function Home() {
       <Header hasSide={sideProjects.length > 0} />
       <main>
         <HeroSection profile={profile} featured={featured} now={now} />
+        <AboutSection profile={profile} now={now} />
         <SkillsSection skills={skills} />
         <ChangelogSection changelog={changelog} now={now} />
         <ProjectsSection projects={projects} now={now} />
         {sideProjects.length > 0 && (
           <SideProjectsSection projects={sideProjects} now={now} />
         )}
+        <CertsSection certs={profile.certs} />
       </main>
       <ContactSection email={profile.email} buildDate={buildDate} />
       <RevealEffects />

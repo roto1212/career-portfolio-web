@@ -9,6 +9,7 @@ import {
   select,
   sortOrder,
   text,
+  textOrLink,
   title,
   toMonth,
 } from './props'
@@ -37,8 +38,12 @@ export function mapProfile(page: PageObjectResponse): Profile {
     name: title(page, 'Name'),
     roleFrom: text(page, 'RoleFrom'),
     roleTo: text(page, 'RoleTo'),
-    email: text(page, 'Email'),
-    siteUrl: text(page, 'SiteUrl'),
+    email: textOrLink(page, 'Email'),
+    siteUrl: textOrLink(page, 'SiteUrl'),
+    education: text(page, 'Education'),
+    teamMoveDate: day('TeamMoveDate'),
+    about: [], // about · certs는 본문을 별도 조회(queries.ts)해서 채운다
+    certs: [],
     careerStart: day('CareerStart'),
     currentStart: day('CurrentStart'),
   }

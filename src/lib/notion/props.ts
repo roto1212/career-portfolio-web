@@ -29,6 +29,16 @@ export function text(page: PageObjectResponse, name: string): string {
   )
 }
 
+/** 텍스트·이메일·URL 속성 중 값이 있는 것을 읽는다 (Notion에서 속성 타입이 바뀌어도 깨지지 않게) */
+export function textOrLink(page: PageObjectResponse, name: string): string {
+  return (
+    text(page, name) ||
+    find(page, name, 'email')?.email ||
+    find(page, name, 'url')?.url ||
+    ''
+  )
+}
+
 export function select(page: PageObjectResponse, name: string): string {
   return find(page, name, 'select')?.select?.name ?? ''
 }

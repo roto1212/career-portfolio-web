@@ -176,6 +176,80 @@ footer.contact {
   }
 }
 
+.hero-id {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin-top: 0.3rem;
+}
+.hero .hero-id h1 {
+  margin-top: 0;
+}
+.hero-sep {
+  font-family: var(--mono);
+  font-size: 1.6rem;
+  color: var(--muted);
+}
+.hero-mail {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-family: var(--mono);
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+.hero-mail a {
+  color: inherit;
+}
+
+.cert-list {
+  margin-top: 1.2rem;
+  max-width: 44rem;
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.cert-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.cert-name {
+  font-weight: 600;
+}
+.cert-issuer {
+  margin-left: 0.7rem;
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.cert-date {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.about-body {
+  margin-top: 1.4rem;
+  display: grid;
+  gap: 1.4rem;
+  max-width: 44rem;
+}
+.about-block p:first-child {
+  color: var(--ink-soft);
+  line-height: 1.8;
+}
+.about-evidence {
+  margin-top: 0.35rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
 .hero h1 {
   font-size: clamp(2.6rem, 7vw, 4.2rem);
   font-weight: 700;
@@ -207,6 +281,9 @@ footer.contact {
 .stat {
   background: var(--paper-raised);
   padding: 1.1rem 1.2rem;
+}
+.stat.wide {
+  grid-column: 1 / -1;
 }
 .stat dt {
   font-family: var(--mono);
@@ -691,7 +768,7 @@ footer.contact {
   font-size: 1rem;
   color: var(--ink-soft);
 }
-#copy-btn {
+.copy-btn {
   font-family: var(--mono);
   font-size: 0.82rem;
   background: var(--ink);
@@ -702,7 +779,7 @@ footer.contact {
   cursor: pointer;
   transition: opacity 0.15s ease;
 }
-#copy-btn:hover {
+.copy-btn:hover {
   opacity: 0.85;
 }
 .copy-feedback {
@@ -842,7 +919,8 @@ footer.contact {
   }
   .topbar,
   .skip-link,
-  #copy-btn {
+  .copy-btn,
+  .copy-feedback {
     display: none;
   }
   .repo-star[hidden] {

@@ -73,6 +73,7 @@ export function Resume({ data, now }: { data: Portfolio; now: Date }) {
       cmd: '$ career --uptime',
       value: formatTenure(parseDate(profile.careerStart), now),
       note: undefined as string | undefined,
+      wide: false,
     },
     {
       cmd: '$ company --tenure',
@@ -87,6 +88,16 @@ export function Resume({ data, now }: { data: Portfolio; now: Date }) {
               ? featured.value
               : `${featured.value}${featured.unit}`,
             note: featured.metric,
+          },
+        ]
+      : []),
+    ...(profile.education
+      ? [
+          {
+            cmd: '$ education',
+            value: profile.education,
+            note: undefined,
+            wide: true,
           },
         ]
       : []),
@@ -123,7 +134,7 @@ export function Resume({ data, now }: { data: Portfolio; now: Date }) {
 
       <dl className="r-stats" aria-label="경력 지표">
         {stats.map(s => (
-          <div className="r-stat" key={s.cmd}>
+          <div className={s.wide ? 'r-stat wide' : 'r-stat'} key={s.cmd}>
             <dt>{s.cmd}</dt>
             <dd>
               {s.value}
@@ -133,8 +144,28 @@ export function Resume({ data, now }: { data: Portfolio; now: Date }) {
         ))}
       </dl>
 
+      {profile.about.length > 0 && (
+        <div className="r-sec r-about">
+          <SectionTitle eyebrow="01" title="about" ext=".md" />
+          {profile.teamMoveDate && (
+            <p className="r-note">
+              IT RnD팀 이동 {profile.teamMoveDate} · Python(FastAPI) +
+              Vue.js/Svelte
+            </p>
+          )}
+          {profile.about.map(b => (
+            <div className="r-about-block" key={b.text}>
+              <p>{b.text}</p>
+              {b.evidence && (
+                <p className="r-about-evidence">근거 · {b.evidence}</p>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+
       <div className="r-sec">
-        <SectionTitle eyebrow="01" title="skills" ext=".diff" />
+        <SectionTitle eyebrow="02" title="skills" ext=".diff" />
         <p className="r-legend">
           <span>
             <b className="mk">&nbsp;</b>변화 없음 · 기존 보유
@@ -170,7 +201,7 @@ export function Resume({ data, now }: { data: Portfolio; now: Date }) {
       </div>
 
       <div className="r-sec">
-        <SectionTitle eyebrow="02" title="CHANGELOG" ext=".md" />
+        <SectionTitle eyebrow="03" title="CHANGELOG" ext=".md" />
         <p className="r-note">
           소속 조직 · 프로젝트 단위의 경력 로그입니다. 경력 집계는 2021-02 첫
           입사부터이며 국비과정은 경력에 포함하지 않았습니다. 일부 소규모
@@ -230,7 +261,7 @@ export function Resume({ data, now }: { data: Portfolio; now: Date }) {
       </div>
 
       <div className="r-sec r-sec-projects">
-        <SectionTitle eyebrow="03" title="pinned" />
+        <SectionTitle eyebrow="04" title="pinned" />
         {projects.map(p => (
           <article className="star-card" key={p.id}>
             <div className="star-head">
@@ -266,7 +297,7 @@ export function Resume({ data, now }: { data: Portfolio; now: Date }) {
 
       {sideProjects.length > 0 && (
         <div className="r-sec r-sec-side">
-          <SectionTitle eyebrow="04" title="side" />
+          <SectionTitle eyebrow="05" title="side" />
           {sideProjects.map(p => (
             <article className="star-card" key={p.id}>
               <div className="star-head">
@@ -279,6 +310,25 @@ export function Resume({ data, now }: { data: Portfolio; now: Date }) {
               {p.origin && <p className="star-desc">출발점 · {p.origin}</p>}
             </article>
           ))}
+        </div>
+      )}
+
+      {profile.certs.length > 0 && (
+        <div className="r-sec r-certs">
+          <SectionTitle eyebrow="06" title="certs" ext=".txt" />
+          <ul className="r-cert-list">
+            {profile.certs.map(c => (
+              <li key={c.name}>
+                <span>
+                  {c.name}
+                  {c.issuer && (
+                    <span className="r-cert-issuer">{c.issuer}</span>
+                  )}
+                </span>
+                <span className="r-cert-date">{c.date}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
 

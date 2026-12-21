@@ -2,13 +2,13 @@
 
 import { useEffect, useMemo, useState } from 'react'
 
-const BASE_SECTIONS = ['skills', 'career', 'projects'] as const
+const BASE_SECTIONS = ['about', 'skills', 'career', 'projects'] as const
 
 /** 상단 섹션 링크 + 스크롤 위치에 따른 활성 표시 (scroll spy) */
 export function TopbarLinks({ hasSide = false }: { hasSide?: boolean }) {
   const [active, setActive] = useState<string | null>(null)
   const SECTIONS = useMemo(
-    () => [...BASE_SECTIONS, ...(hasSide ? ['side'] : []), 'contact'],
+    () => [...BASE_SECTIONS, ...(hasSide ? ['side'] : []), 'certs', 'contact'],
     [hasSide]
   )
 

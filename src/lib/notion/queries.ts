@@ -4,7 +4,7 @@ import type { PageObjectResponse } from '@notionhq/client'
 import { env } from '@/lib/env'
 import { compareVerDesc } from '@/lib/career-format'
 import { notion } from './client'
-import { parseCourses, parseStar } from './markdown'
+import { parseCourses, parseProfileBody, parseStar } from './markdown'
 import {
   mapAchievement,
   mapOrg,
@@ -82,7 +82,10 @@ async function loadPortfolio(): Promise<Portfolio> {
 
   const profilePage = profilePages[0]
   if (!profilePage) throw new Error('Profile 행이 없습니다.')
-  const profile = mapProfile(profilePage)
+  const profile = {
+    ...mapProfile(profilePage),
+    ...parseProfileBody(await pageMarkdown(profilePage.id)),
+  }
 
   const orgs = orgPages.map(mapOrg)
   const projects = projectPages.map(mapProject)
@@ -155,7 +158,7 @@ async function loadPortfolio(): Promise<Portfolio> {
   }
 }
 
-const cachedPortfolio = unstable_cache(loadPortfolio, ['portfolio-v1'], {
+const cachedPortfolio = unstable_cache(loadPortfolio, ['portfolio-v3'], {
   tags: [PORTFOLIO_TAG],
   revalidate: REVALIDATE_SECONDS,
 })

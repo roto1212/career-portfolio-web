@@ -17,7 +17,7 @@ export function CopyButton({ text }: { text: string }) {
 
   return (
     <>
-      <button id="copy-btn" type="button" onClick={copy}>
+      <button className="copy-btn" type="button" onClick={copy}>
         {state === 'copied' ? 'copied' : 'copy'}
       </button>
       <span className="copy-feedback" role="status" aria-live="polite">
