@@ -1,5 +1,6 @@
 'use client'
 
+import { Check, Copy } from 'lucide-react'
 import { useState } from 'react'
 
 export function CopyButton({ text }: { text: string }) {
@@ -17,8 +18,18 @@ export function CopyButton({ text }: { text: string }) {
 
   return (
     <>
-      <button className="copy-btn" type="button" onClick={copy}>
-        {state === 'copied' ? 'copied' : 'copy'}
+      <button
+        className="copy-btn"
+        type="button"
+        onClick={copy}
+        aria-label="이메일 복사"
+        title="이메일 복사"
+      >
+        {state === 'copied' ? (
+          <Check aria-hidden="true" />
+        ) : (
+          <Copy aria-hidden="true" />
+        )}
       </button>
       <span className="copy-feedback" role="status" aria-live="polite">
         {state === 'copied' && '이메일이 복사되었습니다.'}

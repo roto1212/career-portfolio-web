@@ -769,18 +769,28 @@ footer.contact {
   color: var(--ink-soft);
 }
 .copy-btn {
-  font-family: var(--mono);
-  font-size: 0.82rem;
-  background: var(--ink);
-  color: var(--paper);
-  border: 1px solid var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  padding: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
   border-radius: var(--career-radius);
-  padding: 0.45rem 0.9rem;
   cursor: pointer;
-  transition: opacity 0.15s ease;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+.copy-btn svg {
+  width: 1.1rem;
+  height: 1.1rem;
 }
 .copy-btn:hover {
-  opacity: 0.85;
+  color: var(--ink);
+  border-color: var(--ink);
 }
 .copy-feedback {
   font-family: var(--sans);
