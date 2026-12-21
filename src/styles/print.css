@@ -277,7 +277,7 @@ html {
   width: 40mm;
 }
 .print-page .c-lv {
-  width: 13mm;
+  width: 21mm;
 }
 .print-page .r-table td {
   padding: 1.1mm 1.6mm;
@@ -314,6 +314,8 @@ html {
   font-family: var(--mono);
   letter-spacing: 0.04em;
   color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
 }
 .print-page .r-table .nt {
   color: var(--ink-soft);
